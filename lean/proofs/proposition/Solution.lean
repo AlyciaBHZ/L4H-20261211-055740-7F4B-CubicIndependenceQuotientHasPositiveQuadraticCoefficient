@@ -1,14 +1,13 @@
 import Target
 
 open Polynomial Finset
-noncomputable section
 open scoped Classical
 
 variable {V : Type} (G : SimpleGraph V)
 
-def ig (S : Finset V) := S.powerset.filter
+noncomputable def ig (S : Finset V) := S.powerset.filter
   (fun s => ∀ u ∈ s, ∀ v ∈ s, ¬ G.Adj u v)
-def ip (S : Finset V) : Polynomial ℤ := ∑ s ∈ ig G S, X ^ s.card
+noncomputable def ip (S : Finset V) : Polynomial ℤ := ∑ s ∈ ig G S, X ^ s.card
 
 lemma ipAdd [DecidableEq V] (x : V) (S B : Finset V) (hx : x ∉ S)
     (hb : ∀ y, y ∈ B ↔ y ∈ S ∧ ¬ G.Adj x y) :
@@ -76,12 +75,12 @@ lemma ipClique [DecidableEq V] (S U B : Finset V) (dis : Disjoint U S)
       cl x (mem_insert_self _ _) y (mem_insert_of_mem hy) (by rintro rfl; contradiction)
     tauto
 
-def negGraph : SimpleGraph (Fin 276) where
+noncomputable def negGraph : SimpleGraph (Fin 276) where
   Adj x y := x ≠ y ∧ (20 ≤ x.val ∨ 20 ≤ y.val ∨ x.val / 5 = y.val / 5)
   symm := by constructor; intro x y h; exact ⟨Ne.symm h.1,by omega⟩
   loopless := by constructor; intro x; simp
 
-def pref (n : ℕ) := (univ : Finset (Fin 276)).filter (fun x => x.val < n)
+noncomputable def pref (n : ℕ) := (univ : Finset (Fin 276)).filter (fun x => x.val < n)
 
 lemma prefMem (n : ℕ) (x : Fin 276) : x ∈ pref n ↔ x.val < n := by simp [pref]
 
@@ -163,7 +162,7 @@ lemma ipNeg : ip negGraph univ = (1+5*X)^4 + 256*X := by
   simpa using e
 
 
-def negQ : Polynomial ℤ := 1 + C 275 * X - C 125 * X^2 + C 625 * X^3
+noncomputable def negQ : Polynomial ℤ := 1 + C 275 * X - C 125 * X^2 + C 625 * X^3
 
 lemma negFact : ip negGraph univ = (1+X)*negQ := by
   rw [ipNeg]
